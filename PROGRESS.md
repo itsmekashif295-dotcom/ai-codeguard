@@ -36,7 +36,7 @@
 ### Week 4 Checklist (Final Polish & Deployment)
 - [x] Day 22 — Scan History (Database)
 - [x] Day 23 — Show History in Web UI
-- [ ] Day 24 — UI Polish & Bug Fixes
+- [x] Day 24 — UI Polish & Bug Fixes
 - [ ] Day 25 — Final Deployment Prep
 - [ ] Day 26 — Deployment (Render/Ngrok)
 - [ ] Day 27 — Final Testing & Review
@@ -356,5 +356,19 @@
 **What I learned:**
 - How to create tabbed interfaces in HTML/JS.
 - How to fetch and display database records.
+
+**Blockers:** None
+
+### Day 24 — 2025-11-18
+**Time spent:** 120 min
+**What I did:**
+- Polished UI with better fonts, colors, and hover effects.
+- Added fade-in animations and gradient title.
+- Improved file upload and history item display.
+- Added screenshots to README.
+
+**What I learned:**
+- Modern CSS techniques (gradients, transitions).
+- How to document a project with screenshots.
 
 **Blockers:** None
