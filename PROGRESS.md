@@ -35,7 +35,7 @@
 
 ### Week 4 Checklist (Final Polish & Deployment)
 - [x] Day 22 — Scan History (Database)
-- [ ] Day 23 — Show History in Web UI
+- [x] Day 23 — Show History in Web UI
 - [ ] Day 24 — UI Polish & Bug Fixes
 - [ ] Day 25 — Final Deployment Prep
 - [ ] Day 26 — Deployment (Render/Ngrok)
@@ -342,5 +342,19 @@
 **What I learned:**
 - How to use SQLAlchemy with FastAPI.
 - How to persist data in SQLite.
+
+**Blockers:** None
+
+### Day 23 — 2025-11-17
+**Time spent:** 120 min
+**What I did:**
+- Added History tab to Web UI.
+- Created `loadHistory()` function to fetch from `/scan/history`.
+- Displayed all past scans with filename and date.
+- Tested end-to-end (scan -> history).
+
+**What I learned:**
+- How to create tabbed interfaces in HTML/JS.
+- How to fetch and display database records.
 
 **Blockers:** None
