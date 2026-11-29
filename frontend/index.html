@@ -5,49 +5,58 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI CodeGuard</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #121212; color: #fff; padding: 20px; margin: 0; }
-        .container { max-width: 900px; margin: auto; background: #1e1e1e; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
-        h1 { text-align: center; margin-bottom: 10px; font-size: 28px; }
-        h2 { border-bottom: 1px solid #333; padding-bottom: 10px; margin-top: 30px; font-size: 20px; }
-        p.subtitle { text-align: center; color: #aaa; margin-bottom: 20px; font-size: 14px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', 'Segoe UI', sans-serif; background: #0a0a0a; color: #e0e0e0; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .container { width: 100%; max-width: 900px; background: #151515; padding: 35px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.6); border: 1px solid #222; }
+        h1 { text-align: center; font-size: 32px; margin-bottom: 8px; background: linear-gradient(90deg, #4facfe, #00f2fe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { text-align: center; color: #888; margin-bottom: 25px; font-size: 14px; }
         
-        .tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid #333; }
-        .tab { padding: 10px 20px; cursor: pointer; background: none; border: none; color: #aaa; font-size: 16px; font-weight: bold; }
-        .tab.active { color: #007bff; border-bottom: 3px solid #007bff; }
-        .tab-content { display: none; }
+        .tabs { display: flex; gap: 5px; margin-bottom: 25px; background: #0a0a0a; padding: 5px; border-radius: 10px; }
+        .tab { flex: 1; padding: 12px; cursor: pointer; background: none; border: none; color: #888; font-size: 15px; font-weight: 600; border-radius: 8px; transition: 0.3s; }
+        .tab:hover { color: #fff; }
+        .tab.active { background: #007bff; color: #fff; }
+        .tab-content { display: none; animation: fadeIn 0.3s; }
         .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-        .upload-section { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;}
-        .upload-btn { background: #333; color: #fff; border: 1px solid #555; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-size: 14px; }
-        .upload-btn:hover { background: #444; }
-        #fileName { font-size: 13px; color: #00ff00; }
+        .upload-section { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }
+        .upload-btn { background: #222; color: #fff; border: 1px dashed #444; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; transition: 0.3s; }
+        .upload-btn:hover { background: #333; border-color: #007bff; }
+        #fileName { font-size: 13px; color: #00ff88; font-style: italic; }
         
-        textarea { width: 100%; box-sizing: border-box; height: 200px; background: #0d0d0d; color: #00ff00; border: 1px solid #333; padding: 15px; font-family: 'Courier New', monospace; border-radius: 5px; resize: vertical; font-size: 14px; }
-        .btn-container { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
-        button#scanBtn { background: #007bff; color: white; border: none; padding: 12px 25px; font-size: 16px; cursor: pointer; border-radius: 5px; font-weight: bold; transition: 0.3s; width: 100%; }
-        button#scanBtn:hover { background: #0056b3; }
-        button#scanBtn:disabled { background: #555; cursor: not-allowed; }
-        
-        .spinner { display: none; width: 24px; height: 24px; border: 4px solid #333; border-top: 4px solid #007bff; border-radius: 50%; animation: spin 1s linear infinite; margin: 15px auto; }
+        textarea { width: 100%; height: 220px; background: #0a0a0a; color: #00ff88; border: 1px solid #333; padding: 18px; font-family: 'Courier New', monospace; border-radius: 10px; resize: vertical; font-size: 14px; line-height: 1.6; }
+        textarea:focus { outline: none; border-color: #007bff; }
+
+        .btn-primary { background: #007bff; color: white; border: none; padding: 14px 25px; font-size: 16px; cursor: pointer; border-radius: 10px; font-weight: bold; width: 100%; margin-top: 15px; transition: 0.3s; }
+        .btn-primary:hover { background: #0056b3; }
+        .btn-primary:disabled { background: #333; cursor: not-allowed; }
+
+        .spinner { display: none; width: 30px; height: 30px; border: 4px solid #333; border-top: 4px solid #007bff; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 20px auto; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        
+
         #result, #historyResult { margin-top: 25px; }
-        .card { background: #2a2a2a; padding: 20px; border-radius: 8px; border-left: 5px solid #ff4444; margin-bottom: 15px; }
-        .card.safe { border-left-color: #00C851; }
-        .badge { display: inline-block; padding: 5px 10px; border-radius: 5px; font-weight: bold; font-size: 12px; margin-bottom: 10px; text-transform: uppercase; }
+        .card { background: #1a1a1a; padding: 20px; border-radius: 12px; border-left: 5px solid #ff4444; margin-bottom: 15px; transition: 0.3s; }
+        .card:hover { transform: translateX(3px); }
+        .card.safe { border-left-color: #00C851; background: #0d2015; }
+        .badge { display: inline-block; padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 11px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
         .high { background: #ff4444; color: white; }
         .medium { background: #ffbb33; color: black; }
         .low { background: #33b5e5; color: white; }
+        .safe-badge { background: #00C851; color: white; }
         .safe-text { color: #00C851; font-weight: bold; font-size: 18px; }
-        p.detail { margin: 8px 0; line-height: 1.5; color: #ddd; font-size: 14px; }
-        .label { color: #888; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 3px; }
-        .history-item { background: #222; padding: 15px; border-radius: 5px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #007bff; }
-        .history-item .meta { font-size: 13px; color: #aaa; }
+        p.detail { margin: 10px 0; line-height: 1.6; color: #ccc; font-size: 14px; }
+        .label { color: #666; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 4px; font-weight: bold; }
+        
+        .history-item { background: #1a1a1a; padding: 18px; border-radius: 10px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #007bff; transition: 0.3s; }
+        .history-item:hover { background: #222; }
+        .history-item .meta { font-size: 12px; color: #777; margin-top: 4px; }
+
+        .btn-refresh { background: #222; color: #fff; border: 1px solid #444; padding: 10px 20px; border-radius: 8px; cursor: pointer; margin-bottom: 20px; font-weight: 600; transition: 0.3s; }
+        .btn-refresh:hover { background: #007bff; border-color: #007bff; }
         
         @media (max-width: 600px) {
-            .container { padding: 15px; }
-            h1 { font-size: 22px; }
-            textarea { height: 150px; }
+            .container { padding: 20px; }
+            h1 { font-size: 24px; }
             .upload-section { flex-direction: column; align-items: flex-start; }
             .history-item { flex-direction: column; align-items: flex-start; gap: 10px; }
         }
@@ -56,49 +65,40 @@
 <body>
     <div class="container">
         <h1>🛡️ AI CodeGuard</h1>
-        <p class="subtitle">Detect vulnerabilities in your Python code using Bandit + AI.</p>
+        <p class="subtitle">Detect vulnerabilities in your Python code using Bandit + AI</p>
         
         <div class="tabs">
-            <button class="tab active" onclick="switchTab('scan')">New Scan</button>
-            <button class="tab" onclick="switchTab('history')">History</button>
+            <button class="tab active" onclick="switchTab('scan', event)">🔍 New Scan</button>
+            <button class="tab" onclick="switchTab('history', event)">📜 History</button>
         </div>
 
-        <!-- SCAN TAB -->
         <div id="scanTab" class="tab-content active">
             <div class="upload-section">
                 <label for="fileInput" class="upload-btn">📁 Upload Python File</label>
                 <input type="file" id="fileInput" accept=".py" style="display: none;">
-                <span id="fileName">No file selected (or paste code below)</span>
+                <span id="fileName">No file selected</span>
             </div>
-
             <textarea id="codeInput" placeholder="Paste your Python code here..."></textarea>
-            
-            <div class="btn-container">
-                <button onclick="scanCode()" id="scanBtn">Scan Code</button>
-            </div>
+            <button onclick="scanCode()" id="scanBtn" class="btn-primary">Scan Code</button>
             <div class="spinner" id="spinner"></div>
             <div id="result"></div>
         </div>
 
-        <!-- HISTORY TAB -->
         <div id="historyTab" class="tab-content">
-            <button onclick="loadHistory()" id="historyBtn" style="background:#007bff; color:#fff; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; margin-bottom:15px;">🔄 Refresh History</button>
+            <button onclick="loadHistory()" class="btn-refresh">🔄 Refresh History</button>
             <div id="historyResult">Click Refresh to load history.</div>
         </div>
     </div>
 
     <script>
-        // Tab Switching
-        function switchTab(tabName) {
+        function switchTab(tabName, e) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
             document.getElementById(tabName + 'Tab').classList.add('active');
-            event.target.classList.add('active');
-            
+            e.target.classList.add('active');
             if (tabName === 'history') loadHistory();
         }
 
-        // File Upload Logic
         const fileInput = document.getElementById('fileInput');
         const codeInput = document.getElementById('codeInput');
         const fileName = document.getElementById('fileName');
@@ -106,13 +106,12 @@
         fileInput.addEventListener('change', function(e) {
             const file = e.target.files[0];
             if (!file) return;
-            fileName.innerText = "Selected: " + file.name;
+            fileName.innerText = "✅ " + file.name;
             const reader = new FileReader();
             reader.onload = function(e) { codeInput.value = e.target.result; };
             reader.readAsText(file);
         });
 
-        // Scan Logic
         async function scanCode() {
             const code = codeInput.value.trim();
             const resultDiv = document.getElementById('result');
@@ -133,16 +132,15 @@
                 const data = await response.json();
                 resultDiv.innerHTML = renderFindings(data);
             } catch (error) {
-                resultDiv.innerHTML = `<div class="card"><p class="detail" style="color:#ff4444;">Error: ${error.message}</p></div>`;
+                resultDiv.innerHTML = `<div class="card"><p class="detail" style="color:#ff4444;">❌ Error: ${error.message}</p></div>`;
             } finally {
                 btn.disabled = false; btn.innerText = "Scan Code"; spinner.style.display = "none";
             }
         }
 
-        // Render Function
         function renderFindings(data) {
             if (data.total_findings === 0) {
-                return `<div class="card safe"><span class="safe-text">✅ No vulnerabilities found!</span></div>`;
+                return `<div class="card safe"><span class="safe-text">✅ No vulnerabilities found!</span><p class="detail" style="margin-top:10px;">Your code looks safe from known static analysis checks.</p></div>`;
             }
             let html = "";
             data.findings.forEach(f => {
@@ -150,40 +148,40 @@
                 html += `
                 <div class="card">
                     <span class="badge ${sevClass}">${f.severity}</span> 
-                    <span style="color:#fff; font-weight:bold;">${f.cwe || 'Unknown CWE'}</span> (Line ${f.line})
-                    <p class="detail"><span class="label">Issue:</span> ${f.description}</p>
-                    <p class="detail"><span class="label">AI Explanation:</span> ${f.ai_explanation || "Unavailable"}</p>
-                    <p class="detail"><span class="label">Recommended Fix:</span> ${f.ai_fix || "No fix provided."}</p>
+                    <span style="color:#fff; font-weight:bold; font-size:16px;">${f.cwe || 'Unknown CWE'}</span> <span style="color:#777;">(Line ${f.line})</span>
+                    <p class="detail"><span class="label">Issue</span> ${f.description}</p>
+                    <p class="detail"><span class="label">AI Explanation</span> ${f.ai_explanation || "Unavailable"}</p>
+                    <p class="detail"><span class="label">Recommended Fix</span> ${f.ai_fix || "No fix provided."}</p>
                 </div>`;
             });
             return html;
         }
 
-        // History Logic
         async function loadHistory() {
             const historyDiv = document.getElementById('historyResult');
-            historyDiv.innerHTML = "Loading...";
+            historyDiv.innerHTML = `<div class="spinner" style="display:block;"></div>`;
             try {
                 const response = await fetch('/scan/history');
                 const data = await response.json();
-                if (data.length === 0) { historyDiv.innerHTML = "<p>No scan history found.</p>"; return; }
+                if (data.length === 0) { historyDiv.innerHTML = "<p style='color:#888;'>No scan history found.</p>"; return; }
                 
                 let html = "";
                 data.forEach(item => {
+                    let badgeClass = item.total_findings > 0 ? 'high' : 'safe-badge';
                     html += `
                     <div class="history-item">
                         <div>
-                            <strong style="color:#007bff;">${item.filename}</strong>
-                            <div class="meta">Scanned on: ${item.created_at}</div>
+                            <strong style="color:#4facfe; font-size:15px;">${item.filename}</strong>
+                            <div class="meta">📅 ${item.created_at}</div>
                         </div>
                         <div>
-                            <span class="badge ${item.total_findings > 0 ? 'high' : 'safe'}">${item.total_findings} Issues</span>
+                            <span class="badge ${badgeClass}">${item.total_findings} Issues</span>
                         </div>
                     </div>`;
                 });
                 historyDiv.innerHTML = html;
             } catch (error) {
-                historyDiv.innerHTML = `<p style="color:red;">Error loading history: ${error.message}</p>`;
+                historyDiv.innerHTML = `<p style="color:#ff4444;">Error loading history: ${error.message}</p>`;
             }
         }
     </script>

@@ -19,6 +19,16 @@ Yeh project AI se banaye gaye code mein security vulnerabilities (jaise SQL Inje
 
 ---
 
+## 📸 Screenshots
+
+### New Scan
+![New Scan](screenshots/scan-result.png)
+
+### Scan History
+![History](screenshots/history.png)
+
+---
+
 ## 🚀 Kaise Chalayein? (Docker ke zariye)
 
 Agar aapke paas Docker hai, toh bas yeh commands chalayein:
